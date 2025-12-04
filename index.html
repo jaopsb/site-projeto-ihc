@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorveteria - Página Inicial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/bento.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>Sorveteria</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Início</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="cardapio.html">Cardápio</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Banner Principal -->
+        <section class="banner">
+            <div class="banner-content">
+                <h2>Alegrias geladas</h2>
+                <p>Os melhores sorvetes artesanais de Brasília</p>
+                <a href="#sabores" class="btn-primary">Conheça Nossos Sabores</a>
+            </div>
+        </section>
+
+        <section class="sabores-section" id="sabores">
+            <div class="container">
+                <h2>Nossos Sabores</h2>
+                <p class="section-subtitle">Descubra nossa variedade de sorvetes artesanais</p>
+                <div class="bento">
+                    <div class="bento__container" variant-1>
+                        <div class="bento__item" style="--rows: span 3; --columns: span 2;">
+                            <img src="assets/sorvete-fundo-granulado.jpg" alt="Sorvete Fundo Granulado">
+                        </div>
+                        <div class="bento__item" style="--rows: span 3;">
+                            <img src="assets/mulher-vitrine.jpg" alt="Mulher Vitrine" >
+                        </div>
+                        <div class="bento__item" style="--rows: span 2; --columns: span 4;">
+                            <img src="assets/sabores.jpg" alt="Sabores">
+                        </div>
+                    </div>
+                    <div class="bento__container" variant-2>
+                        <div class="bento__item" style="--columns: span 2;">
+                            <img src="assets/foto-sorvete-fundo-rosa.jpg" alt="Sabores">
+                        </div>
+                        <div class="bento__item" style="--columns: span 2;">
+                            <img src="assets/sorvete-fundo-azul.jpg" alt="Sabores">
+                        </div>
+                        <div class="bento__item" style="--rows: span 4; --columns: 1 / -1">
+                            <img src="assets/meninas-tomando-sorvete.jpg" alt="Sabores">
+                        </div>
+                    </div>
+                  </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção CTA Cardápio -->
+        <section class="cta-cardapio-section">
+            <div class="cta-cardapio-content">
+                <div class="cta-cardapio-image">
+                    <img src="assets/daniel-oberg-3sl9_ubYIno-unsplash.jpg" alt="Sorvetes">
+                </div>
+                <div class="cta-cardapio-text">
+                    <h2>Explore Nossos Sabores</h2>
+                    <p>Descubra nossa seleção completa de sorvetes artesanais</p>
+                    <a href="cardapio.html" class="btn-primary">Ver Cardápio Completo</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="ano-atual"></span> JPSBTech. Todos os direitos reservados.</p>
+            <script>
+                document.addEventListener("DOMContentLoaded", function() {
+                    document.getElementById("ano-atual").textContent = new Date().getFullYear();
+                });
+            </script>
+            <p>Lugar algum | (61) 99778866 | </p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
+

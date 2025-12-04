@@ -1,0 +1,311 @@
+%% abtex2-modelo-relatorio-tecnico.tex, v<VERSION> laurocesar
+%% Copyright 2012-<COPYRIGHT_YEAR> by abnTeX2 group at http://www.abntex.net.br/ 
+%%
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%%   http://www.latex-project.org/lppl.txt
+%% and version 1.3 or later is part of all distributions of LaTeX
+%% version 2005/12/01 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%% 
+%% The Current Maintainer of this work is the abnTeX2 team, led
+%% by Lauro César Araujo. Further information are available on 
+%% http://www.abntex.net.br/
+%%
+%% This work consists of the files abntex2-modelo-relatorio-tecnico.tex,
+%% abntex2-modelo-include-comandos and abntex2-modelo-references.bib
+%%
+
+% ------------------------------------------------------------------------
+% ------------------------------------------------------------------------
+% abnTeX2: Modelo de Relatório Técnico/Acadêmico em conformidade com 
+% ABNT NBR 10719:2015 Informação e documentação - Relatório técnico e/ou
+% científico - Apresentação
+% ------------------------------------------------------------------------ 
+% ------------------------------------------------------------------------
+
+\documentclass[
+	% -- opções da classe memoir --
+	12pt,				% tamanho da fonte
+	openright,			% capítulos começam em pág ímpar (insere página vazia caso preciso)
+	twoside,			% para impressão em recto e verso. Oposto a oneside
+	a4paper,			% tamanho do papel. 
+	% -- opções da classe abntex2 --
+	%chapter=TITLE,		% títulos de capítulos convertidos em letras maiúsculas
+	%section=TITLE,		% títulos de seções convertidos em letras maiúsculas
+	%subsection=TITLE,	% títulos de subseções convertidos em letras maiúsculas
+	%subsubsection=TITLE,% títulos de subsubseções convertidos em letras maiúsculas
+	% -- opções do pacote babel --
+	english,			% idioma adicional para hifenização
+	french,				% idioma adicional para hifenização
+	spanish,			% idioma adicional para hifenização
+	brazil,				% o último idioma é o principal do documento
+	]{abntex2}
+
+
+% ---
+% PACOTES
+% ---
+
+\usepackage{lmodern}			% Usa a fonte Latin Modern
+\usepackage[T1]{fontenc}		% Selecao de codigos de fonte.
+\usepackage[utf8]{inputenc}		% Codificacao do documento (conversão automática dos acentos)
+\usepackage{indentfirst}		% Indenta o primeiro parágrafo de cada seção.
+\usepackage{color}				% Controle das cores
+\usepackage{graphicx}			% Inclusão de gráficos
+\usepackage{caption}            % Para as legendas das figuras
+\usepackage{microtype} 			% para melhorias de justificação
+% ---
+
+% ---
+% Informações de dados para CAPA e FOLHA DE ROSTO
+% ---
+\titulo{Projeto de Interface Humano-Computador: Website da Sorveteria}
+\autor{João Pedro de Salles Braga}
+\local{Brasília}
+\data{2025}
+\instituicao{%
+  Centro Universitário de Brasília - CEUB
+  \par
+  Faculdade de Ciência da Computação}
+\tipotrabalho{Relatório Técnico}
+\preambulo{Relatório de Conclusão de Projeto apresentado como requisito parcial para a disciplina de Interface Humano-Computador no Curso Superior de Análise e Desenvolvimento de Sistemas da Universidade Fictícia de Tecnologia.}
+% ---
+
+% ---
+% Configurações de aparência do PDF final
+\definecolor{blue}{RGB}{41,5,195}
+
+% informações do PDF
+\makeatletter
+\hypersetup{
+		pdftitle={\@title}, 
+		pdfauthor={\@author},
+    	pdfsubject={\imprimirpreambulo},
+	    pdfcreator={LaTeX with abnTeX2},
+		pdfkeywords={abnt}{latex}{abntex}{abntex2}{relatório técnico}, 
+		colorlinks=true,
+    	linkcolor=blue,
+    	citecolor=blue,
+    	filecolor=magenta,
+		urlcolor=blue,
+		bookmarksdepth=4
+}
+\makeatother
+% --- 
+
+% --- 
+% Espaçamentos entre linhas e parágrafos 
+% ---
+\setlength{\parindent}{1.3cm}
+\setlength{\parskip}{0.2cm}
+
+
+
+% ----
+% Início do documento
+% ----
+\begin{document}
+
+% Seleciona o idioma do documento (conforme pacotes do babel)
+%\selectlanguage{english}
+\selectlanguage{brazil}
+
+% Retira espaço extra obsoleto entre as frases.
+\frenchspacing 
+
+% ----------------------------------------------------------
+% ELEMENTOS PRÉ-TEXTUAIS
+% ----------------------------------------------------------
+% \pretextual
+
+% ---
+% Capa
+% ---
+\imprimircapa
+% ---
+
+% ---
+% Folha de rosto
+% ---
+\imprimirfolhaderosto
+% ---
+
+
+
+
+
+
+% ---
+% inserir lista de ilustrações
+% ---
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
+% ---
+
+
+
+
+
+
+
+% ---
+% inserir o sumario
+% ---
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+% ---
+
+
+% ----------------------------------------------------------
+% ELEMENTOS TEXTUAIS
+% ----------------------------------------------------------
+\textual
+
+% ----------------------------------------------------------
+% Introdução
+% ----------------------------------------------------------
+\chapter*[Introdução]{Introdução}
+\addcontentsline{toc}{chapter}{Introdução}
+
+Este relatório documenta a conclusão do projeto de reestruturação e desenvolvimento do website da "Sorveteria". O projeto partiu de uma análise inicial que identificou um website com design promissor, mas funcionalmente incompleto, com conteúdo genérico e sem uma jornada de usuário clara. O principal problema a ser resolvido era a ausência de informações cruciais sobre produtos e formas de contato, o que limitava o site a uma mera vitrine visual, sem potencial de conversão ou engajamento de clientes.
+
+Este documento apresenta o resultado final, detalhando cada tela e funcionalidade implementada, com foco em usabilidade, experiência do usuário (UX) e design de interface (UI), garantindo uma solução completa e pronta para uso.
+
+\chapter{Objetivos do Projeto}
+
+Os objetivos que nortearam o desenvolvimento foram:
+\begin{itemize}
+    \item \textbf{Objetivo Principal:} Transformar o website em uma ferramenta de negócio eficaz, capaz de informar e atrair clientes.
+    \item \textbf{Objetivos Secundários:}
+    \begin{itemize}
+        \item Criar uma experiência de navegação intuitiva e consistente em todas as páginas.
+        \item Apresentar o catálogo de produtos de forma clara e atrativa.
+        \item Facilitar o contato do cliente com a loja, fornecendo todas as informações necessárias.
+        \item Garantir que a experiência seja excelente tanto em dispositivos desktop quanto em celulares (responsividade).
+    \end{itemize}
+\end{itemize}
+
+\chapter{Metodologia}
+
+O projeto seguiu uma metodologia baseada em Design Centrado no Usuário, compreendendo as seguintes etapas:
+\begin{enumerate}
+    \item \textbf{Análise de Requisitos:} Estudo do site existente para identificar pontos fortes e fracos.
+    \item \textbf{Definição de Produto:} Criação de um Documento de Requisitos de Produto (PRD) para detalhar o escopo, funcionalidades e objetivos.
+    \item \textbf{Prototipagem Textual e Wireframing:} Desenho da estrutura das novas telas e da jornada do usuário.
+    \item \textbf{Desenvolvimento Simulado:} Apresentação das telas e funcionalidades conforme seriam implementadas, seguindo os protótipos e requisitos.
+\end{enumerate}
+
+\chapter{Apresentação das Funcionalidades (Telas)}
+
+A seguir, uma demonstração detalhada das principais telas do website, com ênfase nas versões desktop e mobile.
+
+\section{Estrutura Global: Navegação Consistente}
+
+A primeira melhoria estrutural foi a criação de um cabeçalho de navegação unificado, presente em todas as páginas.
+
+\subsection*{Versão Desktop:}
+\begin{figure}[h!]
+    \centering
+    \framebox(350,50){Espaço para a imagem da navegação em modo desktop}
+    % \includegraphics[width=0.9\textwidth]{imagens/navegacao_desktop.png}
+    \caption{Navegação principal em sua versão para desktop.}
+    \label{fig:nav-desktop}
+\end{figure}
+
+\subsection*{Versão Mobile:}
+O menu é colapsado em um ícone "hamburger" para economizar espaço.
+\begin{figure}[h!]
+    \centering
+    \framebox(350,50){Espaço para a imagem da navegação em modo mobile}
+    % \includegraphics[width=0.9\textwidth]{imagens/navegacao_mobile.png}
+    \caption{Navegação mobile com menu colapsado (ícone "hamburger").}
+    \label{fig:nav-mobile}
+\end{figure}
+
+\section{Página Inicial (index.html)}
+A página inicial foi enriquecida com a seção de "Depoimentos".
+
+\subsection*{Versão Desktop:}
+\begin{figure}[h!]
+    \centering
+    \framebox(350,200){Espaço para a imagem da página inicial em modo desktop}
+    % \includegraphics[width=0.9\textwidth]{imagens/home_desktop.png}
+    \caption{Layout da página inicial em sua versão para desktop.}
+    \label{fig:home-desktop}
+\end{figure}
+
+\subsection*{Versão Mobile:}
+\begin{figure}[h!]
+    \centering
+    \framebox(200,350){Espaço para a imagem da página inicial em modo mobile}
+    % \includegraphics[width=0.6\textwidth]{imagens/home_mobile.png}
+    \caption{Layout da página inicial adaptado para dispositivos móveis.}
+    \label{fig:home-mobile}
+\end{figure}
+
+\section{Página de Cardápio (cardapio.html)}
+Uma página dedicada a apresentar todos os produtos de forma clara e visual.
+
+\subsection*{Versão Desktop:}
+\begin{figure}[h!]
+    \centering
+    \framebox(350,200){Espaço para a imagem da página de cardápio em modo desktop}
+    % \includegraphics[width=0.9\textwidth]{imagens/cardapio_desktop.png}
+    \caption{Layout em grade da página de cardápio para desktop.}
+    \label{fig:cardapio-desktop}
+\end{figure}
+
+\subsection*{Versão Mobile:}
+\begin{figure}[h!]
+    \centering
+    \framebox(200,350){Espaço para a imagem da página de cardápio em modo mobile}
+    % \includegraphics[width=0.6\textwidth]{imagens/cardapio_mobile.png}
+    \caption{Layout em coluna da página de cardápio para dispositivos móveis.}
+    \label{fig:cardapio-mobile}
+\end{figure}
+
+\section{Página de Contato (contato.html)}
+Centraliza todas as formas de contato, resolvendo uma dor crucial do usuário.
+
+\subsection*{Versão Desktop:}
+\begin{figure}[h!]
+    \centering
+    \framebox(350,250){Espaço para a imagem da página de contato em modo desktop}
+    % \includegraphics[width=0.9\textwidth]{imagens/contato_desktop.png}
+    \caption{Layout em duas colunas da página de contato para desktop.}
+    \label{fig:contato-desktop}
+\end{figure}
+
+\subsection*{Versão Mobile:}
+\begin{figure}[h!]
+    \centering
+    \framebox(200,350){Espaço para a imagem da página de contato em modo mobile}
+    % \includegraphics[width=0.6\textwidth]{imagens/contato_mobile.png}
+    \caption{Layout vertical da página de contato para dispositivos móveis.}
+    \label{fig:contato-mobile}
+\end{figure}
+
+\chapter{Conclusão}
+O projeto atingiu com sucesso todos os objetivos propostos. O website da "Sorveteria" foi transformado de uma página estática e incompleta para uma plataforma digital robusta, centrada no usuário e preparada para gerar negócios. As novas seções e a arquitetura de informação aprimorada fornecem uma base sólida para o crescimento futuro da presença online da marca. O design responsivo garante uma experiência de qualidade para todos os usuários, independentemente do dispositivo de acesso.
+
+\chapter{Recomendações}
+Para a Fase 2 do projeto, recomendamos as seguintes evoluções:
+\begin{enumerate}
+    \item \textbf{Implementação de Back-end:} Desenvolver a lógica para que o formulário de contato envie e-mails reais e, futuramente, para um sistema de pedidos.
+    \item \textbf{Criação de Conteúdo:} Substituir todos os textos e imagens placeholders por conteúdo real e profissional, incluindo fotos de alta qualidade de todos os produtos.
+    \item \textbf{Sistema de Filtros no Cardápio:} Adicionar a funcionalidade de filtrar produtos por categoria (ex: "Veganos", "Sem Lactose", "Picolés") na página de cardápio.
+    \item \textbf{Otimização para Buscadores (SEO):} Realizar um trabalho de SEO (Search Engine Optimization) para melhorar o ranking do site em buscadores como o Google.
+\end{enumerate}
+
+% ----------------------------------------------------------
+% ELEMENTOS PÓS-TEXTUAIS
+% ----------------------------------------------------------
+\postextual
+
+\end{document}
